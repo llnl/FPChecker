@@ -201,7 +201,7 @@ def _sets(ev, rule, E):
         return set(), set()
     flagged_all = set().union(*[ev.get(t, set()) for t in R["flag"]])
     decl_all = ev.get(R["abstain"], set()) if R["abstain"] else set()
-    return {k for k in flagged_all if k <= E}, {k for k in decl_all if k <= E}
+    return {k for k in flagged_all if k < E}, {k for k in decl_all if k < E}
 
 
 def check_path_equivalence(sites, totals, coverage, overflow):
@@ -225,7 +225,7 @@ def score(sites, flips, events, rule, declined_mode, skip):
     for key, (E, _nflip, loc) in sites.items():
         if loc in skip:
             continue
-        flipped = {o for o in flips.get(key, ()) if o <= E}
+        flipped = {o for o in flips.get(key, ()) if o < E}
         flagged, declined = _sets(events.get(key), rule, E)
         if declined_mode == "exclude":
             judged = E - len(declined)
